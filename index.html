@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculator 2.0</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #6a5acd, #7fffd4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .calc-box {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 340px;
+    }
+    h1 {
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+    input, select, button {
+      font-size: 18px;
+      padding: 8px;
+      margin: 6px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: linear-gradient(90deg, #6a5acd, #00ced1);
+      color: white;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="calc-box">
+    <h1>Calculator 2.0</h1>
+    <input type="number" id="num1" placeholder="Число 1">
+    <select id="operation">
+      <option value="+">+</option>
+      <option value="-">−</option>
+      <option value="*">×</option>
+      <option value="/">÷</option>
+      <option value="^">^ (степень)</option>
+      <option value="√">√ (корень)</option>
+      <option value="%">% (процент)</option>
+      <option value="abs">|x| (модуль)</option>
+    </select>
+    <input type="number" id="num2" placeholder="Число 2 (если нужно)">
+    <br>
+    <button onclick="calculate()">Calculate</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function calculate() {
+      let num1 = parseFloat(document.getElementById("num1").value);
+      let num2 = parseFloat(document.getElementById("num2").value);
+      let op = document.getElementById("operation").value;
+      let resultDiv = document.getElementById("result");
+
+      if (isNaN(num1) && op !== "√" && op !== "abs") {
+        resultDiv.innerText = "Введите числа!";
+        return;
+      }
+
+      let percent = 0;
+      resultDiv.innerText = "Вычисление: 0%";
+
+      let timer = setInterval(() => {
+        percent++;
+        resultDiv.innerText = "Вычисление: " + percent + "%";
+        if (percent >= 100) {
+          clearInterval(timer);
+
+          let result;
+          switch (op) {
+            case "+": result = num1 + num2; break;
+            case "-": result = num1 - num2; break;
+            case "*": result = num1 * num2; break;
+            case "/": result = (num2 !== 0) ? num1 / num2 : "Ошибка: деление на 0"; break;
+            case "^": result = Math.pow(num1, num2); break;
+            case "√": result = (num1 >= 0) ? Math.sqrt(num1) : "Ошибка: отрицат. число"; break;
+            case "%": result = (isNaN(num2)) ? "Введите 2-е число" : (num1 * num2 / 100); break;
+            case "abs": result = Math.abs(num1); break;
+          }
+
+          resultDiv.innerText = "Результат: " + result;
+        }
+      }, 20);
+    }
+  </script>
+</body>
+</html>
